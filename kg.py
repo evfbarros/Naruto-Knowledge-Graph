@@ -1,3 +1,5 @@
+from collections import deque
+
 class KnowledgeGraph:
     def __init__(self):
         self.nos = {}
@@ -63,3 +65,39 @@ class KnowledgeGraph:
                     resultado.append((origem, rel, dest))
                     
         return resultado
+    
+    def caminho(self, origem, destino):
+        if origem not in self.nos or destino not in self.nos:
+            raise KeyError(f"{origem} ou {destino} nao existem")
+        
+        fila = deque([origem])
+        vistos = {origem}
+        pai = {}
+        
+        while fila:
+            atual = fila.popleft()
+            if atual == destino:
+                break
+            
+            for rel, dest in self.adj[atual]:
+                if dest not in vistos:
+                    vistos.add(dest)
+                    pai[dest] = (atual, rel)
+                    fila.append(dest)
+                    
+        if origem == destino:
+            return []
+        if destino not in pai:
+            return None
+        
+        resultado = []
+        no = destino
+        while no != origem:
+            anterior, rel = pai[no]
+            resultado.append((anterior, rel, no))
+            no = anterior
+            
+        resultado.reverse()
+        
+        return resultado
+        

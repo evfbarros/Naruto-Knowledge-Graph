@@ -35,3 +35,4 @@ if __name__ == "__main__":
     #print(kg.consultar_no("Naruto"))
     print(kg.consultar_relacao("MEMBRO_DE", "Akatsuki"))
     print(kg.consultar_relacao("PAI_DE"))
+    print(kg.caminho("Naruto", "Itachi"))
