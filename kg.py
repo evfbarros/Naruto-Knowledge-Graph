@@ -66,38 +66,96 @@ class KnowledgeGraph:
                     
         return resultado
     
-    def caminho(self, origem, destino):
+    def caminho(self, origem, destino, dois_sentidos=True, evitar=()):
         if origem not in self.nos or destino not in self.nos:
             raise KeyError(f"{origem} ou {destino} nao existem")
-        
+
         fila = deque([origem])
         vistos = {origem}
         pai = {}
         
+        # nao passa por nos desses tipos, a nao ser que seja o destino
+        def pode_passar(no):
+            return no == destino or self.nos[no]["tipo"] not in evitar
+
         while fila:
             atual = fila.popleft()
             if atual == destino:
                 break
-            
+
+            # vai de atual ate o destino
             for rel, dest in self.adj[atual]:
-                if dest not in vistos:
+                if dest not in vistos and pode_passar(dest):
                     vistos.add(dest)
-                    pai[dest] = (atual, rel)
+                    pai[dest] = (atual, (atual, rel, dest))
                     fila.append(dest)
-                    
+
+            # vem ate o atual
+            if dois_sentidos:
+                for rel, orig in self.adj_rev[atual]:
+                    if orig not in vistos and pode_passar(orig):
+                        vistos.add(orig)
+                        pai[orig] = (atual, (orig, rel, atual))
+                        fila.append(orig)
+
         if origem == destino:
             return []
         if destino not in pai:
             return None
-        
+
         resultado = []
         no = destino
         while no != origem:
-            anterior, rel = pai[no]
-            resultado.append((anterior, rel, no))
+            anterior, tripla = pai[no]
+            resultado.append(tripla)
             no = anterior
             
         resultado.reverse()
         
         return resultado
         
+    def hubs(self, k=5):
+        graus = []
+        
+        for nome in self.nos:
+            grau = len(self.adj[nome]) + len(self.adj_rev[nome])
+            graus.append((nome, grau))
+            
+        graus.sort(key=lambda t: t[1], reverse=True)
+        
+        return graus[:k]
+
+    def distancias(self, origem):
+        if origem not in self.nos:
+            raise KeyError(f"O nó {origem} nao existe")
+
+        dist = {origem: 0}
+        fila = deque([origem])
+
+        while fila:
+            atual = fila.popleft()
+
+            # vizinhos pelos dois lados: setas que saem (adj) e que chegam (adj_rev)
+            vizinhos = [d for _, d in self.adj[atual]] + [o for _, o in self.adj_rev[atual]]
+            for viz in vizinhos:
+                if viz not in dist:
+                    dist[viz] = dist[atual] + 1
+                    fila.append(viz)
+
+        return dist
+
+    def excentricidade(self, no):
+        return max(self.distancias(no).values())
+
+    def metricas_distancia(self):
+        ecc = {no: self.excentricidade(no) for no in self.nos}
+
+        diametro = max(ecc.values())
+        raio = min(ecc.values())
+
+        return {
+            "diametro": diametro,
+            "raio": raio,
+            "centro": [no for no in ecc if ecc[no] == raio],
+            "periferia": [no for no in ecc if ecc[no] == diametro],
+        }

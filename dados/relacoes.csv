@@ -7,6 +7,9 @@ Hiashi,PAI_DE,Hanabi
 Hizashi,PAI_DE,Neji
 Hagoromo,PAI_DE,Indra
 Hagoromo,PAI_DE,Ashura
+Rasa,PAI_DE,Gaara
+Rasa,PAI_DE,Temari
+Rasa,PAI_DE,Kankuro
 Kushina,MAE_DE,Naruto
 Mikoto,MAE_DE,Itachi
 Mikoto,MAE_DE,Sasuke
@@ -157,4 +160,86 @@ Byakugan,HERDADO_POR,Hyuga
 Naruto,JINCHURIKI_DE,Kurama
 Kushina,JINCHURIKI_DE,Kurama
 Minato,JINCHURIKI_DE,Kurama
+Gaara,JINCHURIKI_DE,Shukaku
 Hagoromo,CRIOU,Kurama
+Hagoromo,CRIOU,Shukaku
+Rasa,E_DA_VILA,Suna
+Iruka,E_DA_VILA,Konoha
+Iruka,SENSEI_DE,Naruto
+Yamato,E_DA_VILA,Konoha
+Yamato,INTEGRA_TIME,Time 7
+Shisui,E_DA_VILA,Konoha
+Shisui,PERTENCE_AO_CLA,Uchiha
+Shisui,POSSUI_KG,Sharingan
+Orochimaru,SENSEI_DE,Kabuto
+Orochimaru,SENSEI_DE,Sasuke
+Nagato,E_DA_VILA,Ame
+Nagato,PERTENCE_AO_CLA,Uzumaki
+Nagato,MEMBRO_DE,Akatsuki
+Konan,E_DA_VILA,Ame
+Konan,MEMBRO_DE,Akatsuki
+Jiraiya,SENSEI_DE,Nagato
+Jiraiya,SENSEI_DE,Konan
+Kisame,E_DA_VILA,Kiri
+Kisame,MEMBRO_DE,Akatsuki
+Kisame,RIVAL_DE,Guy
+Deidara,E_DA_VILA,Iwa
+Deidara,MEMBRO_DE,Akatsuki
+Deidara,RIVAL_DE,Sasuke
+Killer Bee,E_DA_VILA,Kumo
+Killer Bee,JINCHURIKI_DE,Gyuki
+Killer Bee,SENSEI_DE,Naruto
+Hagoromo,CRIOU,Gyuki
+Naruto,TEM_NATUREZA,Vento
+Sasuke,TEM_NATUREZA,Fogo
+Sasuke,TEM_NATUREZA,Raio
+Itachi,TEM_NATUREZA,Fogo
+Kakashi,TEM_NATUREZA,Raio
+Asuma,TEM_NATUREZA,Vento
+Hashirama,TEM_NATUREZA,Terra
+Hashirama,TEM_NATUREZA,Agua
+Tobirama,TEM_NATUREZA,Agua
+Kisame,TEM_NATUREZA,Agua
+Deidara,TEM_NATUREZA,Terra
+Killer Bee,TEM_NATUREZA,Raio
+Minato,CRIOU,Rasengan
+Naruto,USA_JUTSU,Rasengan
+Jiraiya,USA_JUTSU,Rasengan
+Naruto,CRIOU,Rasenshuriken
+Naruto,USA_JUTSU,Rasenshuriken
+Rasenshuriken,REQUER,Vento
+Kakashi,CRIOU,Chidori
+Kakashi,USA_JUTSU,Chidori
+Sasuke,USA_JUTSU,Chidori
+Chidori,REQUER,Raio
+Sasuke,USA_JUTSU,Goukakyuu
+Itachi,USA_JUTSU,Goukakyuu
+Goukakyuu,REQUER,Fogo
+Itachi,USA_JUTSU,Amaterasu
+Sasuke,USA_JUTSU,Amaterasu
+Amaterasu,REQUER,Sharingan
+Obito,USA_JUTSU,Kamui
+Kakashi,USA_JUTSU,Kamui
+Kamui,REQUER,Sharingan
+Nagato,USA_JUTSU,Shinra Tensei
+Shinra Tensei,REQUER,Rinnegan
+Tobirama,CRIOU,Kage Bunshin
+Naruto,USA_JUTSU,Kage Bunshin
+Tobirama,CRIOU,Edo Tensei
+Orochimaru,USA_JUTSU,Edo Tensei
+Kabuto,USA_JUTSU,Edo Tensei
+Shikamaru,USA_JUTSU,Kagemane
+Rinnegan,HERDADO_POR,Otsutsuki
+Hagoromo,POSSUI_KG,Rinnegan
+Madara,POSSUI_KG,Rinnegan
+Sasuke,POSSUI_KG,Rinnegan
+Obito,POSSUI_KG,Rinnegan
+Nagato,POSSUI_KG,Rinnegan
+Mokuton,HERDADO_POR,Senju
+Mokuton,COMBINA,Terra
+Mokuton,COMBINA,Agua
+Hashirama,POSSUI_KG,Mokuton
+Yamato,POSSUI_KG,Mokuton
+Danzo,POSSUI_KG,Mokuton
+Guy,RIVAL_DE,Kisame
+Sasuke,RIVAL_DE,Deidara

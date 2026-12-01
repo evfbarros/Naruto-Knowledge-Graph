@@ -32,6 +32,7 @@ Lee,Personagem,rank=Chunin;status=vivo;vila=Konoha
 Gaara,Personagem,rank=Kazekage;status=vivo;vila=Suna
 Temari,Personagem,rank=Jonin;status=vivo;vila=Suna
 Kankuro,Personagem,rank=Jonin;status=vivo;vila=Suna
+Rasa,Personagem,rank=Kazekage;status=morto;vila=Suna
 Shikamaru,Personagem,rank=Chunin;status=vivo;vila=Konoha
 Ino,Personagem,rank=Chunin;status=vivo;vila=Konoha
 Choji,Personagem,rank=Chunin;status=vivo;vila=Konoha
@@ -57,3 +58,35 @@ Uzushio,Vila,pais=Redemoinho
 Sharingan,Kekkei Genkai,tipo=dojutsu
 Byakugan,Kekkei Genkai,tipo=dojutsu
 Kurama,Bijuu,caudas=9
+Shukaku,Bijuu,caudas=1
+Iruka,Personagem,rank=Chunin;status=vivo;vila=Konoha
+Yamato,Personagem,rank=Jonin;status=vivo;vila=Konoha
+Shisui,Personagem,rank=Jonin;status=morto;vila=Konoha
+Kabuto,Personagem,status=vivo
+Nagato,Personagem,status=morto;vila=Ame
+Konan,Personagem,status=morto;vila=Ame
+Kisame,Personagem,status=morto;vila=Kiri
+Deidara,Personagem,status=morto;vila=Iwa
+Killer Bee,Personagem,rank=Jonin;status=vivo;vila=Kumo
+Ame,Vila,pais=Chuva
+Kiri,Vila,pais=Agua
+Iwa,Vila,pais=Terra
+Kumo,Vila,pais=Raio
+Gyuki,Bijuu,caudas=8
+Fogo,Natureza,
+Vento,Natureza,
+Raio,Natureza,
+Terra,Natureza,
+Agua,Natureza,
+Rasengan,Jutsu,rank=A;classe=ninjutsu
+Rasenshuriken,Jutsu,rank=S;classe=ninjutsu
+Chidori,Jutsu,rank=A;classe=ninjutsu
+Goukakyuu,Jutsu,rank=C;classe=ninjutsu
+Amaterasu,Jutsu,classe=dojutsu
+Kamui,Jutsu,classe=dojutsu
+Shinra Tensei,Jutsu,classe=dojutsu
+Kage Bunshin,Jutsu,rank=B;classe=ninjutsu
+Edo Tensei,Jutsu,classe=proibido
+Kagemane,Jutsu,classe=hiden
+Rinnegan,Kekkei Genkai,tipo=dojutsu
+Mokuton,Kekkei Genkai,tipo=natureza avancada
