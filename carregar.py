@@ -1,4 +1,5 @@
 import csv
+from pathlib import Path
 from kg import KnowledgeGraph
 
 #converte os textos das propriedades para um dicionario
@@ -15,7 +16,8 @@ def converter_propriedades(string):
     return propriedades
 
 #carrega o grafo, primeiro os nos e dps as relacoes
-def carregar_grafo(pasta="dados"):
+def carregar_grafo(pasta=None):
+    pasta = Path(pasta) if pasta is not None else Path(__file__).resolve().parent / "dados"
     kg = KnowledgeGraph()
     
     with open(f"{pasta}/nos.csv", encoding="utf-8") as f:
@@ -28,12 +30,3 @@ def carregar_grafo(pasta="dados"):
     
     return kg
 
-if __name__ == "__main__":
-    kg = carregar_grafo()
-    print(len(kg.nos))
-    #print(kg.adj["Naruto"])
-    #print(kg.consultar_no("Naruto"))
-    print(kg.consultar_relacao("MEMBRO_DE", "Akatsuki"))
-    print(kg.consultar_relacao("PAI_DE"))
-    print(kg.caminho("Naruto", "Itachi"))
-    print(kg.hubs())

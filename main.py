@@ -2,7 +2,7 @@ import webbrowser
 from pathlib import Path
 
 from carregar import carregar_grafo, converter_propriedades
-from visualizar import gerar_html
+from consultas import consultar_jutsu, graus, similares, ancestrais, descendentes, ancestral_comum
 
 MENU = """
 1 - Consultar
@@ -12,6 +12,10 @@ MENU = """
 5 - Hubs
 6 - Distâncias (diâmetro, raio, centro)
 7 - Abrir o grafo (HTML)
+8 - Consultar jutsu
+9 - Genealogia
+10 - Graus de entrada e saída
+11 - Personagens similares (Jaccard)
 0 - Sair
 """
 
@@ -26,13 +30,13 @@ def ler_no(kg, pergunta):
 def escolher_no_ou_relacao(acao):
     """Submenu: devolve "no", "relacao" ou None (voltar)."""
     print(f"\n{acao}:  1 - Nó   2 - Relação   0 - Voltar")
-    escolha = input("Opcao: ").strip()
+    escolha = input("Opção: ").strip()
     if escolha == "1":
         return "no"
     if escolha == "2":
         return "relacao"
     if escolha != "0":
-        print("Opcao invalida")
+        print("Opção inválida")
     return None
 
 def consultar_no(kg):
@@ -44,10 +48,14 @@ def consultar_no(kg):
         print(f"  {chave}: {valor}")
 
     print("Saindo:")
+    if not info["saindo"]:
+        print("  (nenhuma)")
     for rel, dest in info["saindo"]:
         print(f"  -[{rel}]-> {dest}")
 
     print("Chegando:")
+    if not info["chegando"]:
+        print("  (nenhuma)")
     for rel, orig in info["chegando"]:
         print(f"  <-[{rel}]- {orig}")
 
@@ -126,7 +134,7 @@ def mostrar_caminho(kg):
                 texto += f" <-[{rel}]- {de}"
                 atual = de
         print(texto)
-        print(f"({len(passos)} passos)")
+        print(f"Distância: {len(passos)} " + ("relação" if len(passos) == 1 else "relações"))
 
 
 def mostrar_hubs(kg):
@@ -153,11 +161,47 @@ def mostrar_distancias(kg):
     print(f"Diâmetro: {m['diametro']}  (maior distância entre dois nós)")
     print(f"Raio: {m['raio']}  (menor excentricidade)")
     print(f"Centro: {', '.join(m['centro'])}")
+    print(f"Periferia: {', '.join(m['periferia'])}")
 
 
 def abrir_grafo(kg):
+    from visualizar import gerar_html
     gerar_html(kg)
     webbrowser.open(Path("naruto.html").resolve().as_uri())
+
+
+def mostrar_jutsu(kg):
+    nome = ler_no(kg, "Jutsu: ")
+    requisitos, confirmados, candidatos = consultar_jutsu(kg, nome)
+    print("Requisitos cadastrados:", ", ".join(requisitos) or "(nenhum)")
+    print("Usuários registrados:", ", ".join(confirmados) or "(nenhum)")
+    print("Compatíveis apenas com os requisitos cadastrados:", ", ".join(candidatos) or "(nenhum)")
+    print("Compatibilidade não comprova domínio; a base não registra datas.")
+
+
+def mostrar_genealogia(kg):
+    nome = ler_no(kg, "Personagem: ")
+    print("Ancestrais:", ", ".join(ancestrais(kg, nome)) or "(nenhum)")
+    print("Descendentes:", ", ".join(descendentes(kg, nome)) or "(nenhum)")
+    outro = ler_no(kg, "Outro personagem para ancestral comum (Enter para pular): ")
+    if outro:
+        print("Ancestral comum mais próximo:", ", ".join(ancestral_comum(kg, nome, outro)) or "(nenhum)")
+    print("Linhagem aproximada por clãs; não indica gerações nem reencarnações.")
+
+
+def mostrar_graus(kg):
+    dados = graus(kg)
+    for nome, entrada, saida in sorted(dados, key=lambda t: -(t[1]+t[2])):
+        print(f"{nome}: entrada={entrada}, saída={saida}, total={entrada+saida}")
+    print(f"Soma de entradas = {sum(e for _, e, _ in dados)}; soma de saídas = {sum(s for _, _, s in dados)}")
+    print(f"Soma dos graus = {sum(e+s for _, e, s in dados)} (2E)")
+
+
+def mostrar_similares(kg):
+    nome = ler_no(kg, "Personagem: ")
+    for outro, indice in similares(kg, nome):
+        print(f"{outro}: {indice:.2%}")
+    print("Similaridade de vizinhos, não de personalidade.")
 
 
 COM_SUBMENU = {
@@ -171,6 +215,10 @@ DIRETAS = {
     "5": mostrar_hubs,
     "6": mostrar_distancias,
     "7": abrir_grafo,
+    "8": mostrar_jutsu,
+    "9": mostrar_genealogia,
+    "10": mostrar_graus,
+    "11": mostrar_similares,
 }
 
 
@@ -180,7 +228,7 @@ if __name__ == "__main__":
 
     while True:
         print(MENU)
-        opcao = input("Opcao: ").strip()
+        opcao = input("Opção: ").strip()
 
         if opcao == "0":
             print("Saindo")
@@ -197,7 +245,7 @@ if __name__ == "__main__":
             elif opcao in DIRETAS:
                 DIRETAS[opcao](kg)
             else:
-                print("Opcao invalida")
+                print("Opção inválida")
 
-        except (KeyError, ValueError) as erro:
+        except (KeyError, ValueError, ImportError) as erro:
             print(f"Erro: {erro}")

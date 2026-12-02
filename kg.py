@@ -36,9 +36,9 @@ class KnowledgeGraph:
         if nome not in self.nos:
             raise KeyError(f"O nó {nome} nao existe")
         
-        for relacao, destino in self.adj[nome]:
+        for relacao, destino in self.adj[nome][:]:
             self.adj_rev[destino].remove((relacao, nome))
-        for relacao, origem in self.adj_rev[nome]:
+        for relacao, origem in self.adj_rev[nome][:]:
             self.adj[origem].remove((relacao, nome))
             
         del self.nos[nome]
@@ -148,6 +148,10 @@ class KnowledgeGraph:
         return max(self.distancias(no).values())
 
     def metricas_distancia(self):
+        if not self.nos:
+            raise ValueError("O grafo está vazio")
+        if len(self.distancias(next(iter(self.nos)))) != len(self.nos):
+            raise ValueError("Grafo desconexo: raio e diâmetro globais não definidos")
         ecc = {no: self.excentricidade(no) for no in self.nos}
 
         diametro = max(ecc.values())
