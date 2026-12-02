@@ -243,3 +243,47 @@ Yamato,POSSUI_KG,Mokuton
 Danzo,POSSUI_KG,Mokuton
 Guy,RIVAL_DE,Kisame
 Sasuke,RIVAL_DE,Deidara
+Hokage,LIDERA,Konoha
+Kazekage,LIDERA,Suna
+Mizukage,LIDERA,Kiri
+Raikage,LIDERA,Kumo
+Tsuchikage,LIDERA,Iwa
+Hashirama,OCUPOU_CARGO,Hokage
+Tobirama,OCUPOU_CARGO,Hokage
+Hiruzen,OCUPOU_CARGO,Hokage
+Minato,OCUPOU_CARGO,Hokage
+Tsunade,OCUPOU_CARGO,Hokage
+Kakashi,OCUPOU_CARGO,Hokage
+Rasa,OCUPOU_CARGO,Kazekage
+Gaara,OCUPOU_CARGO,Kazekage
+Gengetsu,OCUPOU_CARGO,Mizukage
+Yagura,OCUPOU_CARGO,Mizukage
+Mei,OCUPOU_CARGO,Mizukage
+Terceiro Raikage,OCUPOU_CARGO,Raikage
+A,OCUPOU_CARGO,Raikage
+Mu,OCUPOU_CARGO,Tsuchikage
+Onoki,OCUPOU_CARGO,Tsuchikage
+Tobirama,SUCEDEU,Hashirama
+Hiruzen,SUCEDEU,Tobirama
+Minato,SUCEDEU,Hiruzen
+Tsunade,SUCEDEU,Minato
+Kakashi,SUCEDEU,Tsunade
+Gaara,SUCEDEU,Rasa
+Mei,SUCEDEU,Yagura
+A,SUCEDEU,Terceiro Raikage
+Onoki,SUCEDEU,Mu
+Gengetsu,E_DA_VILA,Kiri
+Yagura,E_DA_VILA,Kiri
+Mei,E_DA_VILA,Kiri
+Terceiro Raikage,E_DA_VILA,Kumo
+A,E_DA_VILA,Kumo
+Mu,E_DA_VILA,Iwa
+Onoki,E_DA_VILA,Iwa
+A,IRMAO_DE,Killer Bee
+Killer Bee,IRMAO_DE,A
+Terceiro Raikage,PAI_DE,A
+Mu,SENSEI_DE,Onoki
+Onoki,SENSEI_DE,Deidara
+Mei,TEM_NATUREZA,Agua
+Onoki,TEM_NATUREZA,Terra
+A,TEM_NATUREZA,Raio

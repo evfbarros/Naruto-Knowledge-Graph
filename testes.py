@@ -4,7 +4,7 @@ from pathlib import Path
 import networkx as nx
 from carregar import carregar_grafo
 from kg import KnowledgeGraph
-from consultas import consultar_jutsu, ancestrais, descendentes, ancestral_comum, graus, similares
+from consultas import consultar_jutsu, ancestrais, descendentes, ancestral_comum, graus
 
 
 class TestesGrafo(unittest.TestCase):
@@ -15,9 +15,9 @@ class TestesGrafo(unittest.TestCase):
         self.nx.add_edges_from((o, d) for o in self.kg.adj for _, d in self.kg.adj[o])
 
     def test_base(self):
-        self.assertEqual(len(self.kg.nos), 91)
-        self.assertEqual(sum(map(len, self.kg.adj.values())), 244)
-        self.assertEqual(sum(e+s for _, e, s in graus(self.kg)), 488)
+        self.assertEqual(len(self.kg.nos), 103)
+        self.assertEqual(sum(map(len, self.kg.adj.values())), 288)
+        self.assertEqual(sum(e+s for _, e, s in graus(self.kg)), 576)
         saidas = {(o,r,d) for o in self.kg.adj for r,d in self.kg.adj[o]}
         entradas = {(o,r,d) for d in self.kg.adj_rev for r,o in self.kg.adj_rev[d]}
         self.assertEqual(saidas, entradas)
@@ -69,8 +69,6 @@ class TestesGrafo(unittest.TestCase):
         self.assertEqual(ancestral_comum(self.kg,'Naruto','Sasuke'), ['Hagoromo'])
         self.assertIn('Kaguya',ancestrais(self.kg,'Naruto'))
         self.assertIn('Naruto',descendentes(self.kg,'Ashura'))
-        self.assertNotIn('Naruto',[n for n,_ in similares(self.kg,'Naruto')])
-        self.assertTrue(all(0<=v<=1 for _,v in similares(self.kg,'Naruto')))
 
     def test_caminho_filtrado(self):
         self.assertEqual(len(self.kg.caminho('Naruto','Itachi',evitar=('Vila','Cla','Time'))),2)

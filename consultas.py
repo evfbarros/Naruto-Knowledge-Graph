@@ -22,23 +22,6 @@ def graus(kg):
     return [(n, len(kg.adj_rev[n]), len(kg.adj[n])) for n in kg.nos]
 
 
-def similares(kg, nome, k=5):
-    if nome not in kg.nos or kg.nos[nome]['tipo'] != 'Personagem':
-        raise ValueError('Informe um personagem')
-    def vizinhos(n):
-        return {d for _, d in kg.adj[n]} | {o for _, o in kg.adj_rev[n]}
-    base = vizinhos(nome)
-    resultado = []
-    for outro, dados in kg.nos.items():
-        if outro == nome or dados['tipo'] != 'Personagem':
-            continue
-        conjunto = vizinhos(outro)
-        uniao = base | conjunto
-        indice = len(base & conjunto) / len(uniao) if uniao else 0
-        resultado.append((outro, indice))
-    return sorted(resultado, key=lambda t: (-t[1], t[0]))[:k]
-
-
 def _pais(kg, nome):
     """Normaliza as direções. Clã é uma ponte de linhagem, não um pai."""
     for r, o in kg.adj_rev[nome]:

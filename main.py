@@ -2,20 +2,24 @@ import webbrowser
 from pathlib import Path
 
 from carregar import carregar_grafo, converter_propriedades
-from consultas import consultar_jutsu, graus, similares, ancestrais, descendentes, ancestral_comum
+from consultas import consultar_jutsu, graus, ancestrais, descendentes, ancestral_comum
 
 MENU = """
+--- Grafo ---
 1 - Consultar
 2 - Adicionar
 3 - Remover
+
+--- Algoritmos ---
 4 - Caminho entre dois nós
-5 - Hubs
+5 - Hubs (graus de entrada e saída)
 6 - Distâncias (diâmetro, raio, centro)
-7 - Abrir o grafo (HTML)
-8 - Consultar jutsu
-9 - Genealogia
-10 - Graus de entrada e saída
-11 - Personagens similares (Jaccard)
+
+--- Consultas sobre Naruto ---
+7 - Quem pode usar um jutsu
+8 - Genealogia
+
+9 - Abrir o grafo (HTML)
 0 - Sair
 """
 
@@ -144,8 +148,15 @@ def mostrar_hubs(kg):
         return
     k = int(k) if k else 5
 
+    entrada_saida = {nome: (entrada, saida) for nome, entrada, saida in graus(kg)}
     for posicao, (nome, grau) in enumerate(kg.hubs(k), start=1):
-        print(f"  {posicao}. {nome} (grau {grau})")
+        entrada, saida = entrada_saida[nome]
+        print(f"  {posicao}. {nome}: grau {grau} (entrada {entrada}, saída {saida})")
+
+    total_entrada = sum(e for e, _ in entrada_saida.values())
+    total_saida = sum(s for _, s in entrada_saida.values())
+    print(f"Soma das entradas = {total_entrada}; soma das saídas = {total_saida}")
+    print(f"Soma dos graus = {total_entrada + total_saida} = 2 x {total_entrada} arestas")
 
 
 def mostrar_distancias(kg):
@@ -189,21 +200,6 @@ def mostrar_genealogia(kg):
     print("Linhagem aproximada por clãs; não indica gerações nem reencarnações.")
 
 
-def mostrar_graus(kg):
-    dados = graus(kg)
-    for nome, entrada, saida in sorted(dados, key=lambda t: -(t[1]+t[2])):
-        print(f"{nome}: entrada={entrada}, saída={saida}, total={entrada+saida}")
-    print(f"Soma de entradas = {sum(e for _, e, _ in dados)}; soma de saídas = {sum(s for _, _, s in dados)}")
-    print(f"Soma dos graus = {sum(e+s for _, e, s in dados)} (2E)")
-
-
-def mostrar_similares(kg):
-    nome = ler_no(kg, "Personagem: ")
-    for outro, indice in similares(kg, nome):
-        print(f"{outro}: {indice:.2%}")
-    print("Similaridade de vizinhos, não de personalidade.")
-
-
 COM_SUBMENU = {
     "1": ("Consultar", consultar_no, consultar_relacao),
     "2": ("Adicionar", adicionar_no, adicionar_relacao),
@@ -214,11 +210,9 @@ DIRETAS = {
     "4": mostrar_caminho,
     "5": mostrar_hubs,
     "6": mostrar_distancias,
-    "7": abrir_grafo,
-    "8": mostrar_jutsu,
-    "9": mostrar_genealogia,
-    "10": mostrar_graus,
-    "11": mostrar_similares,
+    "7": mostrar_jutsu,
+    "8": mostrar_genealogia,
+    "9": abrir_grafo,
 }
 
 

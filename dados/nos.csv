@@ -90,3 +90,15 @@ Edo Tensei,Jutsu,classe=proibido
 Kagemane,Jutsu,classe=hiden
 Rinnegan,Kekkei Genkai,tipo=dojutsu
 Mokuton,Kekkei Genkai,tipo=natureza avancada
+Gengetsu,Personagem,rank=Mizukage;status=morto;vila=Kiri
+Yagura,Personagem,rank=Mizukage;status=morto;vila=Kiri
+Mei,Personagem,rank=Mizukage;status=vivo;vila=Kiri
+Terceiro Raikage,Personagem,rank=Raikage;status=morto;vila=Kumo
+A,Personagem,rank=Raikage;status=vivo;vila=Kumo
+Mu,Personagem,rank=Tsuchikage;status=morto;vila=Iwa
+Onoki,Personagem,rank=Tsuchikage;status=vivo;vila=Iwa
+Hokage,Cargo,significado=Sombra do Fogo
+Kazekage,Cargo,significado=Sombra do Vento
+Mizukage,Cargo,significado=Sombra da Agua
+Raikage,Cargo,significado=Sombra do Raio
+Tsuchikage,Cargo,significado=Sombra da Terra
