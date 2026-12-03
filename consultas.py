@@ -1,57 +1,79 @@
-"""Consultas semânticas sobre a classe própria de grafo."""
 from collections import deque
 
 
 def consultar_jutsu(kg, jutsu):
-    if jutsu not in kg.nos or kg.nos[jutsu]['tipo'] != 'Jutsu':
-        raise ValueError('Informe um nó do tipo Jutsu')
-    requisitos = {d for r, d in kg.adj[jutsu] if r == 'REQUER'}
-    confirmados = {o for r, o in kg.adj_rev[jutsu] if r == 'USA_JUTSU'
-                   and kg.nos[o]['tipo'] == 'Personagem'}
+    if jutsu not in kg.nos or kg.nos[jutsu]["tipo"] != "Jutsu":
+        raise ValueError("Informe um nó do tipo Jutsu")
+
+    requisitos = {
+        destino for relacao, destino in kg.adj[jutsu] if relacao == "REQUER"
+    }
+    confirmados = {
+        origem
+        for relacao, origem in kg.adj_rev[jutsu]
+        if relacao == "USA_JUTSU" and kg.nos[origem]["tipo"] == "Personagem"
+    }
+
     candidatos = []
     for nome, dados in kg.nos.items():
-        if dados['tipo'] != 'Personagem' or nome in confirmados:
+        if dados["tipo"] != "Personagem" or nome in confirmados:
             continue
-        habilidades = {d for r, d in kg.adj[nome] if r in ('POSSUI_KG', 'TEM_NATUREZA')}
+
+        habilidades = {
+            destino
+            for relacao, destino in kg.adj[nome]
+            if relacao in ("POSSUI_KG", "TEM_NATUREZA")
+        }
         if requisitos and requisitos <= habilidades:
             candidatos.append(nome)
+
     return sorted(requisitos), sorted(confirmados), sorted(candidatos)
 
 
 def graus(kg):
-    return [(n, len(kg.adj_rev[n]), len(kg.adj[n])) for n in kg.nos]
+    return [
+        (nome, len(kg.adj_rev[nome]), len(kg.adj[nome]))
+        for nome in kg.nos
+    ]
 
 
 def _pais(kg, nome):
-    """Normaliza as direções. Clã é uma ponte de linhagem, não um pai."""
-    for r, o in kg.adj_rev[nome]:
-        if r in ('PAI_DE', 'MAE_DE'):
-            yield o
-    for r, d in kg.adj[nome]:
-        if r == 'DESCENDE_DE' or r == 'PERTENCE_AO_CLA':
-            yield d
+    for relacao, origem in kg.adj_rev[nome]:
+        if relacao in ("PAI_DE", "MAE_DE"):
+            yield origem
+
+    for relacao, destino in kg.adj[nome]:
+        if relacao in ("DESCENDE_DE", "PERTENCE_AO_CLA"):
+            yield destino
 
 
 def _distancias_ancestrais(kg, nome, reverso=False):
-    if nome not in kg.nos or kg.nos[nome]['tipo'] != 'Personagem':
-        raise ValueError('Informe um personagem')
-    # Constrói uma projeção orientada para os ancestrais.
-    adj = {n: [] for n in kg.nos}
-    for n in kg.nos:
-        for pai in _pais(kg, n):
+    if nome not in kg.nos or kg.nos[nome]["tipo"] != "Personagem":
+        raise ValueError("Informe um personagem")
+
+    linhagem = {no: [] for no in kg.nos}
+    for no in kg.nos:
+        for ancestral in _pais(kg, no):
             if reverso:
-                adj[pai].append(n)
+                linhagem[ancestral].append(no)
             else:
-                adj[n].append(pai)
-    dist = {nome: 0}
+                linhagem[no].append(ancestral)
+
+    distancias = {nome: 0}
     fila = deque([nome])
+
     while fila:
         atual = fila.popleft()
-        for viz in adj[atual]:
-            if viz not in dist:
-                dist[viz] = dist[atual] + 1
-                fila.append(viz)
-    return {n: d for n, d in dist.items() if n != nome and kg.nos[n]['tipo'] == 'Personagem'}
+        for vizinho in linhagem[atual]:
+            if vizinho not in distancias:
+                distancias[vizinho] = distancias[atual] + 1
+                fila.append(vizinho)
+
+    return {
+        no: distancia
+        for no, distancia in distancias.items()
+        if no != nome and kg.nos[no]["tipo"] == "Personagem"
+    }
 
 
 def ancestrais(kg, nome):
@@ -63,9 +85,15 @@ def descendentes(kg, nome):
 
 
 def ancestral_comum(kg, a, b):
-    da, db = ancestrais(kg, a), ancestrais(kg, b)
-    comuns = da.keys() & db.keys()
+    distancias_a = ancestrais(kg, a)
+    distancias_b = ancestrais(kg, b)
+    comuns = distancias_a.keys() & distancias_b.keys()
+
     if not comuns:
         return []
-    menor = min(da[n] + db[n] for n in comuns)
-    return sorted(n for n in comuns if da[n] + db[n] == menor)
+
+    menor_distancia = min(distancias_a[no] + distancias_b[no] for no in comuns)
+    return sorted(
+        no for no in comuns
+        if distancias_a[no] + distancias_b[no] == menor_distancia
+    )

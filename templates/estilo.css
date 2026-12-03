@@ -1,0 +1,75 @@
+  html, body { margin:0; padding:0; background:#F1E7D3; overflow:hidden;
+               font-family: "Segoe UI", Arial, sans-serif; color:#2B2118; font-size:13px; }
+  .card { border:none !important; background:transparent !important; }
+
+  #mynetwork { border:none !important; position:fixed !important; top:%BARRA%px; left:0;
+               width:100% !important; height:calc(100vh - %BARRA%px) !important;
+               background-color:#F1E7D3 !important;
+               background-image:
+                 radial-gradient(ellipse at center, rgba(255,250,240,.55) 0%, rgba(255,250,240,0) 60%,
+                                 rgba(110,70,30,.16) 100%),
+                 repeating-linear-gradient(115deg, rgba(150,110,60,.035) 0 2px, transparent 2px 9px),
+                 repeating-linear-gradient(25deg, rgba(150,110,60,.03) 0 1px, transparent 1px 13px) !important; }
+
+  #marca { position:fixed; right:30px; bottom:-40px; z-index:5; pointer-events:none;
+           font-family:"Yu Mincho","MS Mincho",serif; font-size:340px; color:#7A2E1A;
+           opacity:.06; line-height:1; }
+
+
+  #barra { position:fixed; top:0; left:0; right:0; height:%BARRA%px; z-index:30;
+           background:#221B17; border-bottom:4px solid #F28C28; display:flex; align-items:center;
+           padding:0 18px; gap:16px; box-sizing:border-box; color:#F3E9D8; }
+  #selo { width:36px; height:36px; border-radius:50%; background:#F28C28; color:#221B17;
+          display:flex; align-items:center; justify-content:center; flex:none;
+          font-family:"Yu Mincho","MS Mincho",serif; font-size:22px; font-weight:bold; }
+  #barra h1 { font-size:19px; margin:0; font-weight:600; white-space:nowrap;
+              font-family:"Yu Mincho","MS Mincho",Georgia,serif; letter-spacing:.5px; }
+  #barra .sub { color:#B9A88F; white-space:nowrap; }
+  #barra .espaco { flex:1; }
+  #busca { border:1px solid #5A4A3E; background:#2F2620; color:#F3E9D8; border-radius:3px;
+           padding:7px 10px; width:220px; font-size:13px; font-family:inherit; }
+  #busca::placeholder { color:#9C8B75; }
+  #busca:focus { outline:none; border-color:#F28C28; }
+  .botao { border:none; background:#F28C28; border-radius:3px; padding:7px 12px;
+           cursor:pointer; font-family:inherit; font-size:13px; color:#221B17; font-weight:600; }
+  .botao:hover { background:#FFA040; }
+
+
+  .caixa { position:fixed; z-index:20; background:#FBF4E4; border-left:1px solid #D9C6A3;
+           border-right:1px solid #D9C6A3; box-shadow:0 2px 6px rgba(60,35,10,.15); }
+  .caixa::before, .caixa::after { content:""; position:absolute; left:-7px; right:-7px; height:9px;
+           background:linear-gradient(#8B5A2B, #5C3A1A); border-radius:5px; }
+  .caixa::before { top:-9px; }
+  .caixa::after { bottom:-9px; }
+  .caixa .secao { padding:10px 13px; border-bottom:1px dashed #DCC9A6; }
+  .caixa .secao:last-child { border-bottom:none; }
+  .caixa .titulo { font-weight:600; margin-bottom:6px; color:#8A2E17;
+                   font-family:"Yu Mincho","MS Mincho",Georgia,serif; font-size:14px; }
+
+  #legenda { top:calc(%BARRA%px + 22px); left:18px; width:190px; }
+  #legenda label { display:flex; align-items:center; gap:7px; padding:2px 0; cursor:pointer; }
+  #legenda label:hover { color:#000; }
+  #legenda input { margin:0; }
+  #legenda input { accent-color:#E0761A; }
+  #legenda .dica { color:#8C7A62; font-size:12px; line-height:1.45; }
+  .forma { width:11px; height:11px; display:inline-block; flex:none; }
+  .linha { width:18px; height:3px; display:inline-block; flex:none; border-radius:1px; }
+
+  #painel { top:calc(%BARRA%px + 22px); right:18px; width:290px;
+            display:none; }
+  #painel .rolagem { max-height:calc(100vh - %BARRA%px - 50px); overflow:auto; }
+  #painel .cab { padding:12px 13px 10px; border-bottom:1px dashed #DCC9A6; }
+  #painel .nome { font-size:19px; font-weight:600; display:flex; align-items:center; gap:8px;
+                  font-family:"Yu Mincho","MS Mincho",Georgia,serif; }
+  #painel .tipo { color:#8C7A62; margin-top:2px; }
+  #painel table { border-collapse:collapse; width:100%; }
+  #painel td { padding:2px 0; vertical-align:top; }
+  #painel td:first-child { color:#8C7A62; width:38%; }
+  .grupo-rel { margin-bottom:7px; }
+  .grupo-rel .r { font-size:11px; font-weight:600; letter-spacing:.2px; }
+  .grupo-rel .alvos { margin-top:1px; line-height:1.6; }
+  .alvo { cursor:pointer; border-bottom:1px dotted #B59B74; }
+  .alvo:hover { color:#C2410C; border-bottom-color:#C2410C; }
+  .vazio { color:#999; }
+  #fechar { margin-left:auto; cursor:pointer; color:#999; font-weight:normal; font-size:15px; }
+  #fechar:hover { color:#333; }

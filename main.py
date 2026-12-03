@@ -1,8 +1,15 @@
+import os
 import webbrowser
 from pathlib import Path
 
 from carregar import carregar_grafo, converter_propriedades
-from consultas import consultar_jutsu, graus, ancestrais, descendentes, ancestral_comum
+from consultas import (
+    ancestral_comum,
+    ancestrais,
+    consultar_jutsu,
+    descendentes,
+    graus,
+)
 
 MENU = """
 --- Grafo ---
@@ -23,16 +30,16 @@ MENU = """
 0 - Sair
 """
 
+
 def ler_no(kg, pergunta):
-    """Lê um nome e devolve o nome do jeito que está no grafo (ignora maiúsculas)."""
     texto = input(pergunta).strip()
     for nome in kg.nos:
         if nome.lower() == texto.lower():
             return nome
     return texto
 
+
 def escolher_no_ou_relacao(acao):
-    """Submenu: devolve "no", "relacao" ou None (voltar)."""
     print(f"\n{acao}:  1 - Nó   2 - Relação   0 - Voltar")
     escolha = input("Opção: ").strip()
     if escolha == "1":
@@ -43,25 +50,27 @@ def escolher_no_ou_relacao(acao):
         print("Opção inválida")
     return None
 
+
 def consultar_no(kg):
     nome = ler_no(kg, "Nome do nó: ")
-    info = kg.consultar_no(nome)
+    informacoes = kg.consultar_no(nome)
 
-    print(f"\n{nome} ({info['tipo']})")
-    for chave, valor in info["propriedades"].items():
+    print(f"\n{nome} ({informacoes['tipo']})")
+    for chave, valor in informacoes["propriedades"].items():
         print(f"  {chave}: {valor}")
 
     print("Saindo:")
-    if not info["saindo"]:
+    if not informacoes["saindo"]:
         print("  (nenhuma)")
-    for rel, dest in info["saindo"]:
-        print(f"  -[{rel}]-> {dest}")
+    for relacao, destino in informacoes["saindo"]:
+        print(f"  -[{relacao}]-> {destino}")
 
     print("Chegando:")
-    if not info["chegando"]:
+    if not informacoes["chegando"]:
         print("  (nenhuma)")
-    for rel, orig in info["chegando"]:
-        print(f"  <-[{rel}]- {orig}")
+    for relacao, origem in informacoes["chegando"]:
+        print(f"  <-[{relacao}]- {origem}")
+
 
 def consultar_relacao(kg):
     relacao = input("Relação (ex.: MEMBRO_DE): ").strip().upper()
@@ -72,8 +81,9 @@ def consultar_relacao(kg):
     triplas = kg.consultar_relacao(relacao, destino)
     if not triplas:
         print("Nenhuma relação encontrada")
-    for origem, rel, dest in triplas:
-        print(f"  {origem} -[{rel}]-> {dest}")
+    for origem, tipo_relacao, alvo in triplas:
+        print(f"  {origem} -[{tipo_relacao}]-> {alvo}")
+
 
 def adicionar_no(kg):
     nome = input("Nome do nó: ").strip()
@@ -130,15 +140,16 @@ def mostrar_caminho(kg):
     else:
         texto = origem
         atual = origem
-        for de, rel, para in passos:
-            if de == atual:   # andou a favor da seta
-                texto += f" -[{rel}]-> {para}"
-                atual = para
-            else:             # andou contra a seta
-                texto += f" <-[{rel}]- {de}"
-                atual = de
+        for inicio, relacao, fim in passos:
+            if inicio == atual:
+                texto += f" -[{relacao}]-> {fim}"
+                atual = fim
+            else:
+                texto += f" <-[{relacao}]- {inicio}"
+                atual = inicio
         print(texto)
-        print(f"Distância: {len(passos)} " + ("relação" if len(passos) == 1 else "relações"))
+        unidade = "relação" if len(passos) == 1 else "relações"
+        print(f"Distância: {len(passos)} {unidade}")
 
 
 def mostrar_hubs(kg):
@@ -162,17 +173,17 @@ def mostrar_hubs(kg):
 def mostrar_distancias(kg):
     nome = ler_no(kg, "Nó para ver as distâncias (Enter para pular): ")
     if nome:
-        dist = kg.distancias(nome)
-        maior = max(dist.values())
+        distancias = kg.distancias(nome)
+        maior = max(distancias.values())
         print(f"Excentricidade de {nome}: {maior}")
-        mais_longe = [n for n in dist if dist[n] == maior]
+        mais_longe = [n for n in distancias if distancias[n] == maior]
         print(f"Mais distantes dele: {', '.join(mais_longe)}")
 
-    m = kg.metricas_distancia()
-    print(f"Diâmetro: {m['diametro']}  (maior distância entre dois nós)")
-    print(f"Raio: {m['raio']}  (menor excentricidade)")
-    print(f"Centro: {', '.join(m['centro'])}")
-    print(f"Periferia: {', '.join(m['periferia'])}")
+    metricas = kg.metricas_distancia()
+    print(f"Diâmetro: {metricas['diametro']}  (maior distância entre dois nós)")
+    print(f"Raio: {metricas['raio']}  (menor excentricidade)")
+    print(f"Centro: {', '.join(metricas['centro'])}")
+    print(f"Periferia: {', '.join(metricas['periferia'])}")
 
 
 def abrir_grafo(kg):
@@ -216,7 +227,12 @@ DIRETAS = {
 }
 
 
-if __name__ == "__main__":
+def pausar_e_limpar():
+    input("\nPressione enter para prosseguir")
+    os.system("cls" if os.name == "nt" else "clear")
+
+
+def main():
     kg = carregar_grafo()
     print(f"Grafo carregado: {len(kg.nos)} nós")
 
@@ -243,3 +259,9 @@ if __name__ == "__main__":
 
         except (KeyError, ValueError, ImportError) as erro:
             print(f"Erro: {erro}")
+
+        pausar_e_limpar()
+
+
+if __name__ == "__main__":
+    main()
